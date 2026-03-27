@@ -55,7 +55,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next):
         # Skip rate limiting for health checks
-        if request.url.path == "/health":
+        if request.url.path == "/solar-mcp/health":
             return await call_next(request)
 
         ip = self._client_ip(request)
@@ -84,11 +84,11 @@ mcp.add_middleware(RateLimitMiddleware)
 # --- Health check for ECS Fargate ---
 
 
-@mcp.custom_route("/health", methods=["GET"])
+@mcp.custom_route("/solar-mcp/health", methods=["GET"])
 async def health_check(request):
     return JSONResponse({"status": "ok", "version": VERSION})
 
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=port)
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=port, path="/solar-mcp/mcp")

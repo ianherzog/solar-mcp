@@ -84,7 +84,7 @@ Or to run locally:
 {
   "mcpServers": {
     "solar-mcp": {
-      "url": "http://localhost:8000/mcp"
+      "url": "http://localhost:8000/solar-mcp/mcp"
     }
   }
 }
